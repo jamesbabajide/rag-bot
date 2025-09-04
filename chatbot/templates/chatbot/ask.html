@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ask Questions</title>
+</head>
+<body>
+  <h1>PDF: {{ document.file.name }}</h1>
+  <a href="{% url 'chatbot:upload' %}">Upload a different PDF</a>
+
+  <hr>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Get Answer</button>
+  </form>
+
+  {% if answer %}
+    <h2>Answer</h2>
+    <p>{{ answer }}</p>
+
+    <h3>Source Snippets</h3>
+    <ul>
+      {% for doc in sources %}
+        <li>
+          <strong>{{ doc.metadata.source|default:"Page" }}</strong>:
+          {{ doc.page_content|truncatechars:200 }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</body>
+</html>
+
+
+
+
+{% comment %} <!DOCTYPE html>
+<html>
+  <body>
+    <h1>RAG Chatbot (Powered by Gemini)</h1>
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="query" placeholder="Ask a question..." required>
+      <button type="submit">Ask</button>
+    </form>
+
+    {% if answer %}
+      <h2>Answer:</h2>
+      <p>{{ answer }}</p>
+    {% endif %}
+
+    <p><a href="{% url 'upload_pdf' %}">Upload a PDF</a></p>
+  </body>
+</html> {% endcomment %}
+
+
+
+
+{% comment %} <h1>Ask a Question</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Ask</button>
+</form>
+
+{% if answer %}
+  <h2>Answer</h2>
+  <p>{{ answer }}</p>
+{% endif %} {% endcomment %}
+
+
+
+
+
+
